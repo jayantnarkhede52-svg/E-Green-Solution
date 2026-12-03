@@ -26,15 +26,15 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["LocalBusiness", "SolarEnergyContractor"],
+          "@type": "HomeAndConstructionBusiness",
           "@id": "https://www.egreensolution.in/#organization",
-          "name": "E Green Solution - Kiwale & Ravet Solar Hub",
-          "alternateName": "E Green Solution Kiwale",
+          "name": "E Green Solution",
+          "alternateName": "E Green Solution Kiwale & Ravet",
           "url": "https://www.egreensolution.in/solar-panel-kiwale",
           "logo": "https://www.egreensolution.in/assets/logo.png",
           "image": "https://www.egreensolution.in/assets/areas/solar-kiwale.png",
           "telephone": "+917249187969",
-          "email": "info@egreensolution.in",
+          "email": "egreensolution1@gmail.com",
           "priceRange": "₹₹ - ₹₹₹",
           "address": {
             "@type": "PostalAddress",
@@ -67,11 +67,6 @@
             "Row House & Bungalow Rooftop Solar",
             "Housing Society Common Meter Solar"
           ],
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "138"
-          },
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -85,8 +80,7 @@
           "name": "Rooftop Solar Installation Kiwale & Ravet",
           "serviceType": "Solar Energy Contracting",
           "provider": {
-            "@type": "LocalBusiness",
-            "name": "E Green Solution"
+            "@id": "https://www.egreensolution.in/#organization"
           },
           "areaServed": [
             { "@type": "AdministrativeArea", "name": "Kiwale" },
@@ -124,18 +118,18 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How quickly can a rooftop solar system be commissioned in Kiwale or Ravet?",
+              "name": "How long does a rooftop solar installation take in Kiwale or Ravet?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Physical on-site mechanical and electrical installation takes just 2 working days. The complete turnkey process—including DISCOM transformer quota feasibility sanction, national portal subsidy registration, bidirectional net meter installation, and final MSEDCL synchronization—is typically wrapped up within 14 to 20 calendar days."
+                "text": "On-site structural and electrical mounting is typically completed within a few working days depending on system size, while final MSEDCL net-metering commissioning timelines depend on distribution transformer hosting feasibility and meter testing lab queues."
               }
             },
             {
               "@type": "Question",
-              "name": "Why is solar panel generation higher along the Kiwale Expressway corridor?",
+              "name": "Why is solar generation strong along the Kiwale Expressway corridor?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Kiwale, Ravet, and Mamurdi sit along the unobstructed western plateau corridor approaching the Sahyadri foothills. With minimal urban high-rise overshadowing and lower particulate smog compared to central city zones, solar irradiance averages 5.4 kWh/m²/day, yielding roughly 8% to 12% higher units per kilowatt-peak installed."
+                "text": "Unshaded row houses and low-rise terraces along the western Kiwale, Ravet, and Mamurdi corridor benefit from clear horizon exposure when panel tilt, azimuth, and string design are properly engineered."
               }
             },
             {
@@ -143,7 +137,7 @@
               "name": "How much does a 3kW solar system cost in Kiwale after PM Surya Ghar subsidy?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A standard 3kW on-grid solar system in Kiwale costs approximately ₹1,90,000 before government incentives. Eligible domestic consumers may receive a central incentive by direct transfer, reducing the net out-of-pocket investment to approximately ₹1,12,000, subject to current eligibility rules and system design."
+                "text": "Indicative pricing for a 3kW on-grid system in Kiwale is roughly ₹1,90,000 before incentives, varying with structure height and equipment selection. Eligible residential consumers can apply for PM Surya Ghar subsidy via the national portal subject to current eligibility criteria."
               }
             },
             {
@@ -151,7 +145,7 @@
               "name": "Can housing societies along Ravet BRTS road install common meter solar?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Large gated societies along Ravet BRTS road and Kiwale can install rooftop solar plants on clubhouse and terrace buildings under the PM Surya Ghar GHS category (₹18,000/kW subsidy) to offset high electricity bills for common lifts, water pumping, and basement lighting."
+                "text": "Eligible registered cooperative housing societies along Ravet BRTS road and Kiwale can apply for PM Surya Ghar Group Housing Society (GHS) assistance of up to ₹18,000/kW (up to 3 kW per flat and 500 kW overall ceiling) for common lifts, pumps, and campus lighting."
               }
             }
           ]
@@ -164,13 +158,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/dark-technical.css?v=20261124c">
+    <link rel="stylesheet" href="/css/dark-technical.css?v=20261203">
     <link rel="stylesheet" href="/css/style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/site-accessibility.js?v=1.2" defer></script>
 
     <link rel="stylesheet" href="/css/layout-polish.css?v=20261124b">
-    <script src="/js/layout-polish.js?v=1.0" defer></script>
+    <script src="/js/layout-polish.js?v=20261203" defer></script>
 </head>
 <body class="tech-grid-bg">
     <!-- ============================================================
@@ -387,16 +381,16 @@
 
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 18px;">
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">100%</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">MSEDCL Network</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">MSEDCL</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">PCMC &amp; Talegaon</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text-primary); display: block;">24 Hr</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Site Inspection</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--text-primary); display: block;">Site Audit</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">By Appointment</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">₹78,000</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Direct Subsidy</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">Up to ₹78k</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">PM Surya Ghar Eligible</span>
                         </div>
                     </div>
                 </div>
@@ -404,9 +398,9 @@
                 <div>
                     <div class="dt-form-card">
                         
-                        <span class="form-badge-strip">FAST CALLBACK • 100% FREE SURVEY</span>
-                        <h2 data-original-heading="3">Get Instant Kiwale Solar Quote</h2>
-                        <div class="form-subtitle">Senior rooftop engineer callback within 15 minutes</div>
+                        <span class="form-badge-strip">SITE ASSESSMENT • MSEDCL GUIDANCE</span>
+                        <h2 data-original-heading="3">Request Kiwale Solar Quote</h2>
+                        <div class="form-subtitle">Engineering callback during business hours (Mon–Sat, 9 AM–7 PM)</div>
                         <form action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" class="hero-quick-form">
                             <input type="hidden" name="_subject" value="Kiwale & Ravet Solar Inquiry - Website Lead">
                             <input type="hidden" name="_template" value="table">
@@ -443,7 +437,7 @@
                                 <i class="fas fa-arrow-right"></i>
                             </button>
                             <div class="form-trust-footer">
-                                <i class="fas fa-lock"></i> 100% Privacy • Direct Technical Assessment
+                                <i class="fas fa-lock"></i> Direct Technical Assessment • <a href="/privacy-policy" style="color: var(--gold-accent); text-decoration: none;">Privacy Policy</a>
                             </div>
                         </form>
                     
@@ -461,14 +455,14 @@
             <div class="dt-container">
                 <div class="responsive-grid-2">
                     <div class="human-content">
-                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Powering the Future of Kiwale, Ravet &amp; Mamurdi</h2>
+                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Powering Homes &amp; Societies Across Kiwale, Ravet &amp; Mamurdi</h2>
                         
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 18px;">
-                            <strong>Kiwale, Ravet, and Mamurdi</strong> represent Pune's fastest-growing residential and educational corridor along the Mumbai-Pune Expressway and BRTS transit belt. Flanked by landmarks like the <strong>MCA International Cricket Stadium, Symbiosis University campus, and Punawale</strong>, this modern belt is home to thousands of young IT specialists, automotive engineers, and progressive families residing in newly handed-over row houses, modern villas, and gated township towers.
+                            <strong>Kiwale, Ravet, and Mamurdi</strong> along the Mumbai-Pune Expressway and BRTS belt feature growing residential clusters of row houses, independent bungalows, and multi-wing societies near <strong>MCA Stadium, Symbiosis campus, and Punawale</strong>.
                         </p>
 
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 20px;">
-                            Because of its open western geography approaching the Sahyadri foothills, Kiwale receives superior unhindered solar irradiance averaging <strong>5.4 kWh/m²/day</strong> with zero high-rise overshadowing. <strong>E Green Solution</strong> specializes in fast-track, high-efficiency rooftop solar installations that drop household electricity expenses by 90%, delivering clean, green self-sufficiency in just 2 weeks.
+                            With open western roof exposure, <strong>E Green Solution</strong> designs on-grid rooftop systems tailored for row houses and housing societies to reduce daytime MSEDCL electricity usage while keeping roof waterproofing and structure geometry clean.
                         </p>
 
                         <!-- Primary Feature Image with Exact Dimensions -->
@@ -562,65 +556,65 @@
 
                         <!-- Anti-Cannibalization Anchor Callout -->
                         <div class="dealership-callout">
-                            <h3 data-original-heading="4">Looking for Wholesale Solar Panels or Central Distribution?</h3>
+                            <h3 data-original-heading="4">Related Pune Solar Guides &amp; Housing Society Resources</h3>
                             <p>
-                                If you are a builder or contractor looking for bulk equipment procurement in Pune district, visit our central 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel dealers in Pune</a> page. To inspect our completed residential, housing society, and commercial systems, explore our full 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a> portfolio.
+                                Review our <a href="/solar-panel-pune" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a> overview, compare residential configurations on <a href="/residential-solar" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">residential solar Pune</a>, or read our <a href="/blog/housing-society-solar-pune-rules-subsidy" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">Pune housing society solar guide</a> before scheduling a roof check.
                             </p>
                         </div>
 
-                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Rapid 2-Week MSEDCL Net Metering Commissioning</h2>
+                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">MSEDCL Net Metering Commissioning Workflow</h2>
                         <p style="font-size: 16px; line-height: 1.8; color: var(--text-secondary);">
-                            Net-metering for Kiwale, Ravet, and Mamurdi is processed through MSEDCL’s Talegaon / Dehu Road Rural divisions. E Green Solution coordinates the entire workflow without homeowner effort:
+                            Net-metering for Kiwale, Ravet, and Mamurdi is processed through MSEDCL’s Talegaon / Dehu Road or PCMC sub-divisions. E Green Solution assists homeowners and societies with the paperwork steps (timelines depend on MSEDCL DTC hosting capacity and meter-lab queues):
                         </p>
                         <ul style="color: var(--text-secondary); font-size: 15.5px; line-height: 1.8; margin-left: 20px; margin-bottom: 25px;">
-                            <li>Distribution transformer solar hosting quota clearance on the MSEDCL portal.</li>
-                            <li>National Solar Rooftop Portal digital application and approval management.</li>
-                            <li>Bidirectional net-meter lab testing and seal verification.</li>
-                            <li>Physical meter synchronization and release of PM Surya Ghar subsidy directly to your bank account.</li>
+                            <li>Distribution transformer solar hosting quota check and feasibility filing on the MSEDCL portal.</li>
+                            <li>National Solar Rooftop Portal application and documentation support for eligible residential connections.</li>
+                            <li>Bidirectional net-meter lab testing paperwork and seal coordination.</li>
+                            <li>Meter synchronization and subsidy portal follow-up after commissioning.</li>
                         </ul>
 
                         <!-- Frequently Asked Questions -->
                         <h2 style="font-size: 28px; margin: 40px 0 18px; color: var(--gold-accent);">Frequently Asked Questions: Kiwale &amp; Ravet Solar</h2>
                         
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>How quickly can a rooftop solar system be commissioned in Kiwale or Ravet?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Physical on-site mechanical and electrical installation takes just 2 working days. The complete turnkey process—including DISCOM transformer quota feasibility sanction, national portal subsidy registration, bidirectional net meter installation, and final MSEDCL synchronization—is typically wrapped up within 14 to 20 calendar days.</p>
+                        <div class="dt-faq-list">
+                            <div class="dt-faq-item active">
+                                <button type="button" class="dt-faq-btn" aria-expanded="true">
+                                    <span>How long does a rooftop solar installation take in Kiwale or Ravet?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Physical mounting and electrical wiring on residential roofs typically completes in a few working days, while total commissioning timeline depends on MSEDCL feasibility approval and bidirectional meter testing queues.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Why is solar panel generation higher along the Kiwale Expressway corridor?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Kiwale, Ravet, and Mamurdi sit along the unobstructed western plateau corridor approaching the Sahyadri foothills. With minimal urban high-rise overshadowing and lower particulate smog compared to central city zones, solar irradiance averages 5.4 kWh/m²/day, yielding roughly 8% to 12% higher units per kilowatt-peak installed.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Why is solar generation strong along the Kiwale Expressway corridor?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Low-rise row houses and villas across Kiwale, Ravet, and Mamurdi often enjoy unobstructed sunlight. Correct tilt angle, south-facing azimuth, and low-loss DC cabling help maximize daily generation.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>How much does a 3kW solar system cost in Kiwale after PM Surya Ghar subsidy?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>A standard 3kW on-grid solar system in Kiwale costs approximately ₹1,90,000 before government incentives. Eligible domestic consumers may receive a central incentive by direct transfer, reducing the net out-of-pocket investment to approximately ₹1,12,000, subject to current eligibility rules and system design.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>How much does a 3kW solar system cost in Kiwale after PM Surya Ghar subsidy?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Indicative pre-subsidy budget for a 3kW on-grid residential system is approximately ₹1,90,000, subject to roof height and brand choice. Eligible households can claim PM Surya Ghar direct benefit subsidy after commissioning.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Can housing societies along Ravet BRTS road install common meter solar?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Yes! Large gated societies along Ravet BRTS road and Kiwale can install rooftop solar plants on clubhouse and terrace buildings under the PM Surya Ghar GHS category (₹18,000/kW subsidy) to offset high electricity bills for common lifts, water pumping, and basement lighting.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Can housing societies along Ravet BRTS road install common meter solar?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Yes. Eligible Group Housing Societies can apply for up to ₹18,000/kW central assistance under PM Surya Ghar GHS (capped at 3 kW per flat and 500 kW total) to offset lift, pump, and common lighting electricity bills.</p>
+                                </div>
                             </div>
                         </div>
 
@@ -630,7 +624,7 @@
                     <div class="sticky-desktop">
                         <div>
                             <h3 style="margin-bottom: 8px; font-size: 22px;">Book Kiwale Roof Survey</h3>
-                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Our licensed solar engineers evaluate your roof layout and bill savings within 24 hours.</p>
+                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Request an on-site roof feasibility check and bill assessment by appointment.</p>
                             <form id="area-form" action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" style="display: grid; gap: 16px;">
                                 <input type="hidden" name="_subject" value="New Service Area Lead - Kiwale & Ravet">
                                 <input type="hidden" name="_template" value="table">
@@ -643,9 +637,9 @@
                             </form>
                         </div>
 
-                        <div style="margin-top: 25px; background: #e8f5e9; padding: 22px; border-radius: 18px; border: 1px solid #c8e6c9;">
-                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-sun"></i> High-Yield Corridor Partner</h4>
-                            <p style="font-size: 13px; line-height: 1.6; color: var(--gold-accent); margin: 0;">Residential rooftop solar installation support across PCMC and Pune Rural, with clear guidance on project approvals and handover.</p>
+                        <div style="margin-top: 25px; background: var(--bg-surface); padding: 22px; border-radius: 18px; border: 1px solid var(--border-gold);">
+                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-sun"></i> West PCMC &amp; Expressway Corridor</h4>
+                            <p style="font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin: 0;">Residential rooftop solar installation support across PCMC and Pune Rural, with clear guidance on MSEDCL approvals and handover.</p>
                         </div>
 
                         <div>

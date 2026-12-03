@@ -183,9 +183,123 @@
     });
   };
 
+  const enhanceFaqAccessibility = () => {
+    document.querySelectorAll('.dt-faq-item').forEach((item) => {
+      const btn = item.querySelector('.dt-faq-btn');
+      if (!btn) return;
+      const sync = () => {
+        btn.setAttribute('aria-expanded', String(item.classList.contains('active')));
+      };
+      sync();
+      if ('MutationObserver' in window) {
+        new MutationObserver(sync).observe(item, { attributes: true, attributeFilter: ['class'] });
+      }
+    });
+  };
+
+  const enhanceLeadForms = () => {
+    const skipIds = new Set(['loginForm', 'addLeadForm', 'changePasswordForm', 'notesForm', 'install-lead-form', 'journeyLeadForm']);
+
+    document.addEventListener('submit', async (event) => {
+      const form = event.target;
+      if (!form || form.tagName !== 'FORM' || event.defaultPrevented) return;
+      if (skipIds.has(form.id) || form.dataset.leadManaged === 'true') return;
+
+      const action = form.getAttribute('action') || '';
+      const isLeadForm = action.includes('formsubmit.co') || form.matches('#contact-form, #solar-form, #area-form, #galleryQuoteForm, .hero-quick-form, .dt-compact-form, .dt-form-grid');
+      if (!isLeadForm) return;
+
+      event.preventDefault();
+
+      const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const originalHtml = submitBtn ? (submitBtn.tagName === 'INPUT' ? submitBtn.value : submitBtn.innerHTML) : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        if (submitBtn.tagName === 'INPUT') submitBtn.value = 'Sending request…';
+        else submitBtn.textContent = 'Sending request…';
+      }
+      form.setAttribute('aria-busy', 'true');
+
+      let feedback = form.querySelector('#form-feedback, .ui-form-feedback');
+      if (!feedback) {
+        feedback = document.createElement('div');
+        feedback.className = 'ui-form-feedback';
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
+        form.appendChild(feedback);
+      }
+      feedback.style.display = 'none';
+      feedback.textContent = '';
+      feedback.classList.remove('is-success', 'is-error');
+
+      const fd = new FormData(form);
+      const getVal = (...keys) => {
+        for (const k of keys) {
+          const v = fd.get(k);
+          if (v !== null && String(v).trim() !== '') return String(v).trim();
+        }
+        return '';
+      };
+
+      const payload = {
+        name: getVal('name', 'fullName', 'full_name', 'company', 'company_name', 'companyName', 'clientName', 'userName'),
+        phone: getVal('phone', 'mobile', 'tel', 'userPhone'),
+        email: getVal('email', 'userEmail'),
+        location: getVal('location', 'city', 'locality', 'area', 'phase', 'midc_zone') || 'Pune / PCMC',
+        service: getVal('service', 'requirement', 'system_type', 'solution', 'propertyType', 'property_type', '_subject') || 'Turnkey Rooftop Solar',
+        bill: getVal('bill', 'monthly_bill', 'monthlyBill', 'contractDemand'),
+        capacity: getVal('capacity', 'system_capacity', 'plant_capacity', 'shed_area'),
+        property_type: getVal('property_type', 'propertyType'),
+        midc_zone: getVal('midc_zone'),
+        shed_area: getVal('shed_area'),
+        contractDemand: getVal('contractDemand'),
+        message: getVal('message', 'comments', 'notes'),
+        source: form.getAttribute('data-source') || getVal('_page') || window.location.pathname || '/'
+      };
+
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Lead request failed');
+        }
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'lead_form_success', { form_name: form.id || payload.source || 'lead_form' });
+        }
+
+        feedback.style.display = 'block';
+        feedback.style.color = '';
+        feedback.setAttribute('role', 'status');
+        feedback.classList.add('is-success');
+        feedback.textContent = 'Your request was received. Our Pune engineering team will contact you shortly.';
+        form.reset();
+      } catch (err) {
+        feedback.style.display = 'block';
+        feedback.style.color = '';
+        feedback.setAttribute('role', 'alert');
+        feedback.classList.add('is-error');
+        feedback.textContent = 'We could not send your request. Please call us at +91 72491 87969 or try again.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (submitBtn.tagName === 'INPUT') submitBtn.value = originalHtml;
+          else submitBtn.innerHTML = originalHtml;
+        }
+        form.removeAttribute('aria-busy');
+      }
+    });
+  };
+
   const run = () => {
     enhanceForms();
     enhanceTables();
+    enhanceFaqAccessibility();
+    enhanceLeadForms();
   };
 
   if (document.readyState === 'loading') {

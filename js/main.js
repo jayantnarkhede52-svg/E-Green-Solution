@@ -641,40 +641,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initSolarXHero();
 
-    // Handle Area Form Submission (Global)
-    const areaForm = document.getElementById('area-form');
-    if (areaForm) {
-        areaForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const submitBtn = areaForm.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.innerText;
-            
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'Sending...';
-            
-            const formData = new FormData(areaForm);
-            const leadData = {
-                full_name: formData.get('fullName') || formData.get('companyName'),
-                phone: formData.get('phone'),
-                city: formData.get('location') || 'Area Page',
-                message: `Lead from area page: ${window.location.pathname}`,
-                status: 'New'
-            };
-
-            try {
-                // Sync to Supabase
-                if (typeof _supabase !== 'undefined') {
-                    await _supabase.from('leads').insert([leadData]);
-                }
-                // Submit to FormSubmit
-                areaForm.submit();
-            } catch (err) {
-                console.error('Area form sync error:', err);
-                areaForm.submit();
-            }
-        });
-    }
-
 });
 
 
@@ -694,32 +660,4 @@ document.addEventListener('click', function(e) {
 });
 
 
-// Auto-sync all website inquiries directly to MongoDB Atlas and FormSubmit
-document.addEventListener('submit', function(e) {
-  var form = e.target;
-  if (!form || form.id === 'loginForm' || form.id === 'addLeadForm' || form.id === 'changePasswordForm') return;
-
-  try {
-    var formData = new FormData(form);
-    var payload = {
-      name: formData.get('name') || formData.get('fullName') || formData.get('clientName') || formData.get('userName') || '',
-      phone: formData.get('phone') || formData.get('mobile') || formData.get('tel') || formData.get('userPhone') || '',
-      email: formData.get('email') || formData.get('userEmail') || '',
-      location: formData.get('location') || formData.get('city') || formData.get('area') || 'Pune / PCMC',
-      service: formData.get('service') || formData.get('requirement') || formData.get('solution') || formData.get('type') || 'Turnkey Rooftop Solar',
-      bill: formData.get('bill') || formData.get('monthlyBill') || '',
-      message: formData.get('message') || formData.get('comments') || formData.get('notes') || '',
-      source: window.location.pathname || '/'
-    };
-
-    if (payload.name || payload.phone) {
-      fetch('/api/leads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(function(err) {
-        console.warn('Sync notice:', err);
-      });
-    }
-  } catch (err) {}
-});
+// Lead form submission is handled uniformly via /js/layout-polish.js -> /api/leads.

@@ -47,14 +47,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/dark-technical.css?v=20261124c">
+    <link rel="stylesheet" href="/css/dark-technical.css?v=20261203">
     <script src="/js/site-accessibility.js?v=1.2" defer></script>
     <link rel="stylesheet" href="/css/style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Supabase client for the contact form -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <script src="/js/supabase-config.js" defer></script>
 
     <!-- Schema.org business and service data -->
     <script type="application/ld+json">
@@ -180,10 +176,7 @@
       "@type": "Service",
       "serviceType": "Solar Panel Installations Pune",
       "provider": {
-        "@type": "LocalBusiness",
-        "name": "E Green Solution",
-        "telephone": "+917249187969",
-        "url": "https://www.egreensolution.in/"
+        "@id": "https://www.egreensolution.in/#organization"
       },
       "areaServed": {
         "@type": "City",
@@ -215,7 +208,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Egreen Solution",
+      "@id": "https://www.egreensolution.in/#organization",
+      "name": "E Green Solution",
       "alternateName": "E-Green Solar",
       "url": "https://www.egreensolution.in/",
       "logo": "https://www.egreensolution.in/assets/logo.png",
@@ -316,7 +310,7 @@
     </script>
 
     <link rel="stylesheet" href="/css/layout-polish.css?v=20261124b">
-    <script src="/js/layout-polish.js?v=1.0" defer></script>
+    <script src="/js/layout-polish.js?v=20261203" defer></script>
     <script src="/js/lead-events.js?v=1.0" defer></script>
 </head>
 
@@ -1295,15 +1289,22 @@
 
         // Global FAQ Accordion Toggle
         document.querySelectorAll('.dt-faq-btn').forEach(function(btn) {
+            var item = btn.closest('.dt-faq-item');
+            if (item) btn.setAttribute('aria-expanded', String(item.classList.contains('active')));
             btn.addEventListener('click', function() {
                 var item = this.closest('.dt-faq-item');
                 var isActive = item.classList.contains('active');
                 var parent = item.closest('.dt-faq-list');
                 if (parent) {
-                    parent.querySelectorAll('.dt-faq-item').forEach(function(i) { i.classList.remove('active'); });
+                    parent.querySelectorAll('.dt-faq-item').forEach(function(i) {
+                        i.classList.remove('active');
+                        var b = i.querySelector('.dt-faq-btn');
+                        if (b) b.setAttribute('aria-expanded', 'false');
+                    });
                 }
                 if (!isActive) {
                     item.classList.add('active');
+                    this.setAttribute('aria-expanded', 'true');
                 }
             });
         });
@@ -1331,6 +1332,10 @@
 
         if (sliderWrap && afterImg && handle) {
             var isSliding = false;
+            function setSlidingState(active) {
+                isSliding = active;
+                document.body.classList.toggle('is-sliding', active);
+            }
             function updateSlider(clientX) {
                 var rect = sliderWrap.getBoundingClientRect();
                 var pos = ((clientX - rect.left) / rect.width) * 100;
@@ -1339,12 +1344,12 @@
                 handle.style.left = pos + '%';
             }
 
-            sliderWrap.addEventListener('mousedown', function(e) { e.preventDefault(); isSliding = true; updateSlider(e.clientX); });
-            document.addEventListener('mouseup', function() { isSliding = false; });
+            sliderWrap.addEventListener('mousedown', function(e) { e.preventDefault(); setSlidingState(true); updateSlider(e.clientX); });
+            document.addEventListener('mouseup', function() { setSlidingState(false); });
             document.addEventListener('mousemove', function(e) { if (isSliding) updateSlider(e.clientX); });
 
-            sliderWrap.addEventListener('touchstart', function(e) { isSliding = true; updateSlider(e.touches[0].clientX); }, { passive: true });
-            document.addEventListener('touchend', function() { isSliding = false; });
+            sliderWrap.addEventListener('touchstart', function(e) { setSlidingState(true); updateSlider(e.touches[0].clientX); }, { passive: true });
+            document.addEventListener('touchend', function() { setSlidingState(false); });
             document.addEventListener('touchmove', function(e) { if (isSliding) updateSlider(e.touches[0].clientX); }, { passive: true });
         }
 
@@ -1374,57 +1379,7 @@
             updateCalculator(billRange.value);
         }
 
-        // Save a lead before showing a success state.
-        var contactForm = document.getElementById('contact-form');
-        var feedback = document.getElementById('form-feedback');
-        if (contactForm) {
-            contactForm.addEventListener('submit', async function(e) {
-                e.preventDefault();
-                var btn = contactForm.querySelector('button[type="submit"]');
-                var originalText = btn.textContent.trim();
-                var formData = new FormData(contactForm);
-                btn.disabled = true;
-                btn.textContent = 'Sending request…';
-                contactForm.setAttribute('aria-busy', 'true');
-                if (feedback) {
-                    feedback.style.display = 'none';
-                    feedback.textContent = '';
-                }
-
-                try {
-                    if (typeof _supabase === 'undefined') throw new Error('The lead service is unavailable.');
-                    var leadData = {
-                        full_name: formData.get('name'),
-                        phone: formData.get('phone'),
-                        city: formData.get('locality'),
-                        message: 'Monthly bill: ' + formData.get('monthly_bill') + '; system type: ' + formData.get('system_type'),
-                        status: 'New'
-                    };
-                    var result = await _supabase.from('leads').insert([leadData]);
-                    if (result.error) throw result.error;
-
-                    if (typeof window.gtag === 'function') window.gtag('event', 'lead_form_success', { form_name: 'homepage_contact' });
-
-                    if (feedback) {
-                        feedback.style.display = 'block';
-                        feedback.style.color = '#4ade80';
-                        feedback.textContent = 'Your request was received. Our team will contact you soon.';
-                    }
-                    contactForm.reset();
-                } catch (error) {
-                    if (feedback) {
-                        feedback.style.display = 'block';
-                        feedback.style.color = '#fca5a5';
-                        feedback.setAttribute('role', 'alert');
-                        feedback.textContent = 'We could not send your request. Please call us at +91 72491 87969 or try again.';
-                    }
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = originalText;
-                    contactForm.removeAttribute('aria-busy');
-                }
-            });
-        }
+        // Homepage #contact-form submission is handled by the unified /api/leads pipeline in /js/layout-polish.js.
     });
     </script>
 </body>

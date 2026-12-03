@@ -26,15 +26,15 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["LocalBusiness", "SolarEnergyContractor"],
+          "@type": "HomeAndConstructionBusiness",
           "@id": "https://www.egreensolution.in/#organization",
-          "name": "E Green Solution - Bhosari MIDC Industrial Hub",
-          "alternateName": "E Green Solution Bhosari",
+          "name": "E Green Solution",
+          "alternateName": "E Green Solution Bhosari MIDC",
           "url": "https://www.egreensolution.in/solar-panel-bhosari-pcmc",
           "logo": "https://www.egreensolution.in/assets/logo.png",
           "image": "https://www.egreensolution.in/assets/areas/solar-bhosari.png",
           "telephone": "+917249187969",
-          "email": "info@egreensolution.in",
+          "email": "egreensolution1@gmail.com",
           "priceRange": "₹₹₹ - ₹₹₹₹",
           "address": {
             "@type": "PostalAddress",
@@ -63,11 +63,6 @@
             "MSEDCL Bhosari Circle Industrial Net Metering",
             "Power Factor Management & Harmonics Reduction"
           ],
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "142"
-          },
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -81,8 +76,7 @@
           "name": "Industrial Rooftop Solar Installation Bhosari MIDC",
           "serviceType": "Industrial Solar EPC",
           "provider": {
-            "@type": "LocalBusiness",
-            "name": "E Green Solution"
+            "@id": "https://www.egreensolution.in/#organization"
           },
           "areaServed": {
             "@type": "AdministrativeArea",
@@ -123,15 +117,15 @@
               "name": "How does captive rooftop solar reduce operating costs for Bhosari factories?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Manufacturing units in Bhosari MIDC currently pay MSEDCL commercial tariffs between ₹9.00 and ₹12.50+ per unit (including Time-of-Day peak charges, wheeling charges, and fuel surcharges). Captive rooftop solar generates power on-site at an amortized levelized cost of only ₹2.40 to ₹2.80 per unit, reducing daytime electricity expenses by up to 75% to 85%."
+                "text": "Manufacturing units in Bhosari MIDC use rooftop solar to offset daytime MSEDCL commercial/industrial grid draw. Actual rupee savings depend on your tariff category, shift load factor, roof orientation, and sanctioned net-metering sizing."
               }
             },
             {
               "@type": "Question",
-              "name": "How does 40% accelerated tax depreciation work for industrial solar in Bhosari?",
+              "name": "How does accelerated tax depreciation work for industrial solar in Bhosari?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Under Section 32 of the Indian Income Tax Act, commercial and industrial enterprises can claim 40% accelerated depreciation on solar power plant capital expenditure in the very first year of operation. This creates a massive corporate tax shield against taxable profits, effectively reducing the net project payback period to 2.5 to 3 years."
+                "text": "Eligible commercial and industrial entities may evaluate accelerated depreciation benefits on solar plant assets under Section 32 of the Income Tax Act with their chartered accountant when assessing after-tax project payback."
               }
             },
             {
@@ -139,7 +133,7 @@
               "name": "Can solar panels be installed on factory metal sheet sheds without causing leaks?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. We engineer 100% non-penetrative anodized aluminum seam clamps and standing-seam brackets tailored for trapezoidal and Klip-Lok profile sheets. High-grade EPDM rubber gaskets isolate metal contact, eliminating drilling through sheets and completely preserving your PEB manufacturer warranty and waterproof integrity."
+                "text": "Non-penetrative anodized aluminum seam clamps and standing-seam brackets with EPDM isolation are designed for trapezoidal and Klip-Lok profile sheets so mounting does not require drilling through the metal roof profile."
               }
             },
             {
@@ -147,7 +141,7 @@
               "name": "Which MSEDCL division handles industrial net metering in Bhosari MIDC?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Industrial connections in Bhosari are administered under MSEDCL Bhosari Urban Circle. E Green Solution handles the complete technical documentation: HT/LT load feasibility study, transformer allocation, CEIG electrical inspector statutory inspection, and bidirectional meter testing."
+                "text": "Industrial connections in Bhosari fall under MSEDCL Bhosari Circle. E Green Solution coordinates HT/LT feasibility applications, CEIG electrical inspection documentation, and bidirectional meter testing."
               }
             }
           ]
@@ -160,13 +154,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/dark-technical.css?v=20261124c">
+    <link rel="stylesheet" href="/css/dark-technical.css?v=20261203">
     <link rel="stylesheet" href="/css/style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/site-accessibility.js?v=1.2" defer></script>
 
     <link rel="stylesheet" href="/css/layout-polish.css?v=20261124b">
-    <script src="/js/layout-polish.js?v=1.0" defer></script>
+    <script src="/js/layout-polish.js?v=20261203" defer></script>
 </head>
 <body class="tech-grid-bg">
     <!-- ============================================================
@@ -383,16 +377,16 @@
 
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 18px;">
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">100%</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">MSEDCL Network</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">Bhosari MIDC</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">HT &amp; LT Net Metering</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text-primary); display: block;">24 Hr</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Site Inspection</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--text-primary); display: block;">Site Audit</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">By Appointment</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">₹78,000</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Direct Subsidy</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">Clamped PEB</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Non-Penetrative</span>
                         </div>
                     </div>
                 </div>
@@ -400,9 +394,9 @@
                 <div>
                     <div class="dt-form-card">
                         
-                        <span class="form-badge-strip">RAPID INDUSTRIAL AUDIT • 24HR RESPONSE</span>
+                        <span class="form-badge-strip">INDUSTRIAL SOLAR • BHOSARI MIDC</span>
                         <h2 data-original-heading="3">Request Factory Solar Audit</h2>
-                        <div class="form-subtitle">Senior industrial solar engineer callback within 15 minutes</div>
+                        <div class="form-subtitle">Industrial EPC engineer callback during business hours</div>
                         <form action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" class="hero-quick-form">
                             <input type="hidden" name="_subject" value="Bhosari MIDC Industrial Solar Inquiry">
                             <input type="hidden" name="_template" value="table">
@@ -439,7 +433,7 @@
                                 <i class="fas fa-arrow-right"></i>
                             </button>
                             <div class="form-trust-footer">
-                                <i class="fas fa-lock"></i> Strict NDA Confidentiality • Direct Technical Review
+                                <i class="fas fa-lock"></i> Direct Technical Review • <a href="/privacy-policy" style="color: var(--gold-accent); text-decoration: none;">Privacy Policy</a>
                             </div>
                         </form>
                     
@@ -457,27 +451,27 @@
             <div class="dt-container">
                 <div class="responsive-grid-2">
                     <div class="human-content">
-                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Empowering Bhosari's Manufacturing Backbone with Captive Solar</h2>
+                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Captive Solar EPC for Bhosari &amp; Moshi MIDC Units</h2>
                         
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 18px;">
-                            <strong>Bhosari MIDC</strong> is the manufacturing heartbeat of Pune's SME precision engineering, CNC machining, auto-component stamping, and plastic injection molding sectors. Clusters along <strong>Telco Road, General Block, S Block, J Block, T Block, and Moshi MIDC</strong> run heavy daytime electric loads: 3-phase induction motors, hydraulic presses, air compressors, and furnace elements. 
+                            <strong>Bhosari MIDC</strong> and nearby sectors along <strong>Telco Road, General Block, S Block, J Block, T Block, and Moshi MIDC</strong> run daytime manufacturing loads including CNC machining, stamping presses, compressors, and process lines.
                         </p>
 
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 20px;">
-                            Industrial electricity tariffs in Maharashtra (MSEDCL LT-V and HT-I categories) currently cost between ₹9.00 and ₹12.50+ per unit, loaded with Time-of-Day (TOD) peak surcharges, wheeling charges, and fuel adjustment charges. By converting under-utilized factory sheet roofs into captive solar generators, Bhosari factories slash daytime grid consumption by 70% to 85%, producing power at an effective levelized cost of only <strong>₹2.50 to ₹2.80 per unit</strong>.
+                            Converting available PEB shed area into captive rooftop solar reduces daytime grid draw under MSEDCL commercial/industrial slabs. Actual savings and payback depend on sanctioned load, shift timing, tariff structure, and structural compatibility.
                         </p>
 
                         <!-- Primary Image: Feature Visual with Exact Dimensions -->
                         <figure class="area-photo-box">
                             <img src="/assets/areas/solar-bhosari.png" alt="Industrial solar EPC in Bhosari MIDC on a factory roof" width="1024" height="1024" loading="eager" decoding="async">
                             <figcaption class="area-photo-caption">
-                                <i class="fas fa-camera"></i> Turnkey industrial rooftop solar power plant installed on a manufacturing shed in Bhosari MIDC
+                                <i class="fas fa-camera"></i> Industrial rooftop solar array engineered for manufacturing sheds in Bhosari MIDC
                             </figcaption>
                         </figure>
 
-                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Bhosari Industrial Solar Sizing, Generation &amp; 40% Tax ROI Matrix</h2>
+                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Indicative Bhosari Solar Sizing &amp; Tax Planning Considerations</h2>
                         <p style="font-size: 16px; line-height: 1.8; color: var(--text-secondary);">
-                            Under Section 32 of the Indian Income Tax Act, commercial and industrial enterprises can claim <strong>40% accelerated tax depreciation</strong> on solar power assets in the very first year of commissioning. Combined with heavy monthly electricity savings, this delivers a complete capital payback in under 3 years:
+                            Businesses evaluating industrial solar in Bhosari may review Section 32 accelerated depreciation rules with their chartered accountant alongside a site structural and electrical feasibility survey. Table figures below are illustrative:
                         </p>
 
                         <table class="dt-table">
@@ -541,76 +535,76 @@
                         </figure>
 
                         <!-- Third Visual: Industrial Reference Project (EagleBurgmann 200kW) -->
-                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Proven Industrial Case Study: 200kW EagleBurgmann Installation</h2>
+                        <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Reference Industrial Project: 200kW EagleBurgmann Plant</h2>
                         <p style="font-size: 16px; line-height: 1.8; color: var(--text-secondary);">
-                            E Green Solution completed a high-yield 200kW industrial rooftop solar power plant for <strong>EagleBurgmann India</strong>, one of the world's leading industrial sealing technology providers in the Pune industrial corridor. The plant was synchronized with existing factory DG sets and high-tension feeds, eliminating over 22,000 units of peak monthly grid draw with zero mechanical penetration to the building's standing-seam roof.
+                            E Green Solution completed a 200kW industrial rooftop solar installation for <strong>EagleBurgmann India</strong> in the Pune industrial corridor. Review the engineering details in our <a href="/projects/eagle-burgmann-200kw-solar-pune" style="color: var(--gold-accent); font-weight: 600;">EagleBurgmann 200kW case study</a>.
                         </p>
 
                         <figure class="area-photo-box">
                             <img src="/assets/projects/eagle_burgmann.png" alt="200kW Industrial Rooftop Solar Plant for EagleBurgmann India by E Green Solution" width="1024" height="1024" loading="lazy" decoding="async">
                             <figcaption class="area-photo-caption">
-                                <i class="fas fa-industry"></i> Real project showcase: 200kW captive rooftop solar EPC for EagleBurgmann India
+                                <i class="fas fa-industry"></i> Documented industrial showcase: 200kW captive rooftop solar plant for EagleBurgmann India
                             </figcaption>
                         </figure>
 
                         <!-- Anti-Cannibalization Anchor Callout -->
                         <div class="dealership-callout">
-                            <h3 data-original-heading="4">Looking for Central EPC Contracts or Wholesale Industrial Equipment?</h3>
+                            <h3 data-original-heading="4">Related Industrial EPC &amp; Pune Solar Guides</h3>
                             <p>
-                                If you are a procurement manager or infrastructure developer seeking central module distribution, consult our certified 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel dealers in Pune</a> page. To inspect our completed residential, housing society, and commercial systems, explore our full 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a> portfolio.
+                                Compare LT/HT industrial configurations on our <a href="/industrial-solar" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">industrial solar solutions</a> page, browse <a href="/solar-panel-pune" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a>, or check our <a href="/projects" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">commissioned project portfolio</a>.
                             </p>
                         </div>
 
                         <h2 style="font-size: 28px; margin: 35px 0 16px; color: var(--gold-accent);">Non-Penetrative Metal Roof Clamping Technology</h2>
                         <p style="font-size: 16px; line-height: 1.8; color: var(--text-secondary);">
-                            Factory roofs in Bhosari MIDC are typically constructed with trapezoidal or standing-seam color-coated Galvalume metal sheets. Drilling holes through these sheets damages corrosion resistance and leads to expensive monsoon water leaks that ruin factory machinery. 
+                            Factory roofs in Bhosari MIDC are typically constructed with trapezoidal or standing-seam Galvalume metal sheets. Avoiding unnecessary through-sheet drilling preserves waterproofing and corrosion protection across monsoons.
                         </p>
                         <p style="font-size: 16px; line-height: 1.8; color: var(--text-secondary);">
-                            We engineer <strong>100% non-penetrative anodized aluminum seam clamps</strong> with heavy-duty EPDM rubber gaskets. The clamps lock securely onto the roof sheet ribs using high-tensile A2 stainless steel hardware, engineered to resist 150 km/h wind updrafts without a single screw puncturing your factory roof.
+                            Where shed profiles allow, we specify <strong>non-penetrative anodized aluminum seam clamps</strong> with EPDM isolation gaskets and stainless steel A2 fasteners matched to local wind-load calculations.
                         </p>
 
                         <!-- Frequently Asked Questions -->
                         <h2 style="font-size: 28px; margin: 40px 0 18px; color: var(--gold-accent);">Frequently Asked Questions: Bhosari MIDC Solar</h2>
                         
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>How does captive rooftop solar reduce operating costs for Bhosari factories?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Manufacturing units in Bhosari MIDC currently pay MSEDCL commercial tariffs between ₹9.00 and ₹12.50+ per unit (including Time-of-Day peak charges, wheeling charges, and fuel surcharges). Captive rooftop solar generates power on-site at an amortized levelized cost of only ₹2.40 to ₹2.80 per unit, reducing daytime electricity expenses by up to 75% to 85%.</p>
+                        <div class="dt-faq-list">
+                            <div class="dt-faq-item active">
+                                <button type="button" class="dt-faq-btn" aria-expanded="true">
+                                    <span>How does captive rooftop solar reduce operating costs for Bhosari factories?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">On-site solar offsets high-cost daytime MSEDCL commercial and industrial grid power. Actual savings depend on daytime shift usage, tariff category, roof availability, and net-metering sizing.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>How does 40% accelerated tax depreciation work for industrial solar in Bhosari?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Under Section 32 of the Indian Income Tax Act, commercial and industrial enterprises can claim 40% accelerated depreciation on solar power plant capital expenditure in the very first year of operation. This creates a massive corporate tax shield against taxable profits, effectively reducing the net project payback period to 2.5 to 3 years.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>How does accelerated tax depreciation work for industrial solar in Bhosari?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Commercial and industrial entities can consult their chartered accountant regarding accelerated depreciation rules under Section 32 of the Income Tax Act to model post-tax payback on captive solar investments.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Can solar panels be installed on factory metal sheet sheds without causing leaks?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Yes. We engineer 100% non-penetrative anodized aluminum seam clamps and standing-seam brackets tailored for trapezoidal and Klip-Lok profile sheets. High-grade EPDM rubber gaskets isolate metal contact, eliminating drilling through sheets and completely preserving your PEB manufacturer warranty and waterproof integrity.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Can solar panels be installed on factory metal sheet sheds without causing leaks?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Yes. For compatible standing-seam and trapezoidal sheds, non-penetrative anodized aluminum clamps and EPDM gaskets grip raised seams without drilling through the roof profile sheet.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Which MSEDCL division handles industrial net metering in Bhosari MIDC?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Industrial connections in Bhosari are administered under MSEDCL Bhosari Urban Circle. E Green Solution handles the complete technical documentation: HT/LT load feasibility study, transformer allocation, CEIG electrical inspector statutory inspection, and bidirectional meter testing.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Which MSEDCL division handles industrial net metering in Bhosari MIDC?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Connections in Bhosari MIDC are handled under MSEDCL Bhosari Circle. E Green Solution assists with feasibility applications, CEIG electrical safety files, and bidirectional net-meter testing coordination.</p>
+                                </div>
                             </div>
                         </div>
 
@@ -620,7 +614,7 @@
                     <div class="sticky-desktop">
                         <div>
                             <h3 style="margin-bottom: 8px; font-size: 22px;">Book Factory Site Audit</h3>
-                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Our licensed industrial EPC engineers inspect your shed roof load capacity within 24 hours.</p>
+                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Request a shed roof load review and tariff assessment by appointment.</p>
                             <form id="area-form" action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" style="display: grid; gap: 16px;">
                                 <input type="hidden" name="_subject" value="New Service Area Lead - Bhosari Industrial">
                                 <input type="hidden" name="_template" value="table">
@@ -633,9 +627,9 @@
                             </form>
                         </div>
 
-                        <div style="margin-top: 25px; background: #e8f5e9; padding: 22px; border-radius: 18px; border: 1px solid #c8e6c9;">
-                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-certificate"></i> Turnkey Industrial EPC</h4>
-                            <p style="font-size: 13px; line-height: 1.6; color: var(--gold-accent); margin: 0;">Complete CEIG statutory safety approvals, 11kV/22kV HT grid synchronization, and end-to-end MSEDCL industrial net metering.</p>
+                        <div style="margin-top: 25px; background: var(--bg-surface); padding: 22px; border-radius: 18px; border: 1px solid var(--border-gold);">
+                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-certificate"></i> Industrial Solar EPC</h4>
+                            <p style="font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin: 0;">CEIG statutory drawing preparation, LT/HT synchronization, and MSEDCL industrial net metering support across Bhosari MIDC.</p>
                         </div>
 
                         <div>

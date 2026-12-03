@@ -3,7 +3,6 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
-const url = require('url');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const { connectDB, getDB, ObjectId } = require('./lib/db');
@@ -183,18 +182,40 @@ function resolveFile(pathname) {
     return null;
 }
 
+function isAllowedOrigin(origin) {
+    if (!origin) return false;
+    if (origin === 'https://www.egreensolution.in' || origin === 'https://egreensolution.in') {
+        return true;
+    }
+    return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
 async function requestHandler(req, res) {
-    const parsedUrl = url.parse(req.url, true);
+    const baseOrigin = `http://${req.headers.host || 'localhost'}`;
+    const parsedUrl = new URL(req.url || '/', baseOrigin);
     const pathname = parsedUrl.pathname;
     const method = req.method.toUpperCase();
+    const requestOrigin = req.headers.origin;
+    const isAdminRoute = pathname.startsWith('/api/admin');
 
     // CORS & Security Headers
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Vary', 'Origin');
+    if (isAllowedOrigin(requestOrigin)) {
+        res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+    } else if (!isAdminRoute && pathname.startsWith('/api/')) {
+        // Non-credentialed public API routes remain accessible only from allowed origins or same-origin callers
+    }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     res.setHeader('X-Content-Type-Options', 'nosniff');
 
     if (method === 'OPTIONS') {
+        if (requestOrigin && !isAllowedOrigin(requestOrigin)) {
+            res.writeHead(403);
+            res.end();
+            return;
+        }
         res.writeHead(204);
         res.end();
         return;
@@ -208,25 +229,37 @@ async function requestHandler(req, res) {
     if (pathname === '/api/leads' && method === 'POST') {
         try {
             const body = await parseBody(req);
-            if (!body.name && !body.phone) {
+            const leadName = (body.name || body.fullName || body.full_name || body.company || body.company_name || body.companyName || '').trim();
+            const leadPhone = (body.phone || body.mobile || body.tel || '').trim();
+            if (!leadName && !leadPhone) {
                 res.writeHead(400, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({ error: 'Name and phone are required' }));
                 return;
             }
 
             const db = getDB();
+            const extraContext = [
+                body.property_type || body.propertyType ? `Property: ${body.property_type || body.propertyType}` : '',
+                body.midc_zone ? `MIDC Zone: ${body.midc_zone}` : '',
+                body.shed_area ? `Shed Area: ${body.shed_area}` : '',
+                body.contractDemand ? `Contract Demand: ${body.contractDemand}` : '',
+                body.estimated_quote ? `Estimated Quote: ${body.estimated_quote}` : ''
+            ].filter(Boolean).join(' | ');
+            const rawMessage = (body.message || body.comments || body.notes || '').trim();
+            const combinedMessage = [rawMessage, extraContext].filter(Boolean).join(' — ');
+
             const leadDoc = {
-                name: body.name || 'Anonymous Inquiry',
-                phone: body.phone || '',
-                email: body.email || '',
-                location: body.location || body.city || 'Pune / PCMC',
-                service: body.service || 'Turnkey Rooftop Solar',
-                bill: body.bill || '',
-                capacity: body.capacity || '',
-                message: body.message || body.comments || '',
+                name: leadName || 'Anonymous Inquiry',
+                phone: leadPhone,
+                email: (body.email || '').trim(),
+                location: (body.location || body.city || body.locality || body.phase || 'Pune / PCMC').trim(),
+                service: (body.service || body.requirement || body.system_type || 'Turnkey Rooftop Solar').trim(),
+                bill: (body.bill || body.monthly_bill || body.monthlyBill || body.estimated_quote || '').toString().trim(),
+                capacity: (body.capacity || body.system_capacity || body.plant_capacity || body.shed_area || '').toString().trim(),
+                message: combinedMessage,
                 status: 'New',
                 notes: '',
-                source: body.source || 'Website Form',
+                source: (body.source || 'Website Form').trim(),
                 ip: req.socket.remoteAddress || '',
                 createdAt: new Date(),
                 updatedAt: new Date()

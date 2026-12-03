@@ -26,15 +26,15 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["LocalBusiness", "SolarEnergyContractor"],
+          "@type": "HomeAndConstructionBusiness",
           "@id": "https://www.egreensolution.in/#organization",
-          "name": "E Green Solution - Lonavala & Khandala Solar Hub",
-          "alternateName": "E Green Solution Lonavala",
+          "name": "E Green Solution",
+          "alternateName": "E Green Solution Lonavala & Khandala",
           "url": "https://www.egreensolution.in/solar-panel-lonavala",
           "logo": "https://www.egreensolution.in/assets/logo.png",
           "image": "https://www.egreensolution.in/assets/areas/solar-lonavala.png",
           "telephone": "+917249187969",
-          "email": "info@egreensolution.in",
+          "email": "egreensolution1@gmail.com",
           "priceRange": "₹₹₹ - ₹₹₹₹",
           "address": {
             "@type": "PostalAddress",
@@ -67,11 +67,6 @@
             "Microinverters for Mountain Cloud & Fog Shading",
             "MSEDCL Lonavala Net Metering"
           ],
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "129"
-          },
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
@@ -85,8 +80,7 @@
           "name": "Villa & Resort Solar Installation Lonavala",
           "serviceType": "Solar Energy Contracting",
           "provider": {
-            "@type": "LocalBusiness",
-            "name": "E Green Solution"
+            "@id": "https://www.egreensolution.in/#organization"
           },
           "areaServed": [
             { "@type": "City", "name": "Lonavala" },
@@ -124,18 +118,18 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Why are hybrid solar battery systems essential for Lonavala villas and resorts?",
+              "name": "Why are hybrid solar battery systems useful for Lonavala villas and resorts?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Lonavala and Khandala frequently experience prolonged power cuts, especially during severe monsoon downpours and peak weekend tourist demand. Hybrid solar systems combine on-grid net metering with high-cycle Lithium Iron Phosphate (LiFePO4) battery storage, providing seamless instantaneous backup for ACs, refrigeration, Wi-Fi, and lights, while eliminating smelly, noisy diesel generators that cost ₹28-₹35/unit to run."
+                "text": "Lonavala and Khandala properties experience grid interruptions during monsoon weather and peak tourist weekends. Hybrid solar systems pair rooftop generation with Lithium Iron Phosphate (LiFePO4) storage and net metering to keep essential loads running and cut down diesel generator runtime."
               }
             },
             {
               "@type": "Question",
-              "name": "How do your solar structures withstand Lonavala's extreme monsoons and high winds?",
+              "name": "How are solar structures engineered for Lonavala monsoons and high winds?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Lonavala receives over 3,500mm of annual rainfall and mountain gale winds exceeding 140 km/h. We construct heavy-gauge structural framing using hot-dip galvanized steel with a minimum 80-micron zinc coating, stainless steel SS316 fasteners to prevent rust, and industrial chemical anchor bolts bonded deep into RCC roof slabs."
+                "text": "We specify heavy-gauge hot-dip galvanized structures, corrosion-resistant SS316 fasteners, and anchored chemical grouting designed for heavy Sahyadri rainfall and wind exposure."
               }
             },
             {
@@ -143,7 +137,7 @@
               "name": "Can second-home owners monitor their Lonavala solar plant remotely from Mumbai or Pune?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! Every plant we commission in Lonavala includes built-in Wi-Fi and 4G cellular data loggers. Homeowners can track real-time power generation, battery state-of-charge, grid health, and rupee savings live on their smartphones from Mumbai, Pune, or anywhere in the world."
+                "text": "Yes. Compatible hybrid and string inverters include Wi-Fi or 4G telemetry monitoring so owners can check solar generation and battery status remotely via smartphone."
               }
             },
             {
@@ -151,7 +145,7 @@
               "name": "Does MSEDCL net metering work for hybrid solar plants in Lonavala?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes! We deploy certified hybrid smart inverters with anti-islanding protection approved by MSEDCL. During normal hours, solar charges your batteries and exports surplus energy to the MSEDCL grid for credit. During grid failures, the system automatically isolates from the grid and powers your villa continuously."
+                "text": "Yes. MNRE/BIS-compliant hybrid inverters with anti-islanding protection can export surplus energy under MSEDCL net metering while isolating cleanly during grid outages to power backup circuits."
               }
             }
           ]
@@ -164,13 +158,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/dark-technical.css?v=20261124c">
+    <link rel="stylesheet" href="/css/dark-technical.css?v=20261203">
     <link rel="stylesheet" href="/css/style.css?v=4.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/site-accessibility.js?v=1.2" defer></script>
 
     <link rel="stylesheet" href="/css/layout-polish.css?v=20261124b">
-    <script src="/js/layout-polish.js?v=1.0" defer></script>
+    <script src="/js/layout-polish.js?v=20261203" defer></script>
 </head>
 <body class="tech-grid-bg">
     <!-- ============================================================
@@ -387,16 +381,16 @@
 
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 18px;">
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">100%</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">MSEDCL Network</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">Hybrid + Grid</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">LiFePO4 &amp; Net Meter</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text-primary); display: block;">24 Hr</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Site Inspection</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--text-primary); display: block;">Site Audit</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">By Appointment</span>
                         </div>
                         <div>
-                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--gold-accent); display: block;">₹78,000</span>
-                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Direct Subsidy</span>
+                            <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--gold-accent); display: block;">HDG + SS316</span>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Monsoon &amp; Wind Spec</span>
                         </div>
                     </div>
                 </div>
@@ -404,9 +398,9 @@
                 <div>
                     <div class="dt-form-card">
                         
-                        <span class="form-badge-strip">FAST CALLBACK • 100% FREE SURVEY</span>
-                        <h2 data-original-heading="3">Get Instant Villa Solar Quote</h2>
-                        <div class="form-subtitle">Senior hybrid solar engineer callback within 15 minutes</div>
+                        <span class="form-badge-strip">VILLA &amp; RESORT SOLAR • LONAVALA</span>
+                        <h2 data-original-heading="3">Request Villa Solar Quote</h2>
+                        <div class="form-subtitle">Engineering callback during business hours (Mon–Sat, 9 AM–7 PM)</div>
                         <form action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" class="hero-quick-form">
                             <input type="hidden" name="_subject" value="Lonavala Villa Solar Inquiry - Website Lead">
                             <input type="hidden" name="_template" value="table">
@@ -443,7 +437,7 @@
                                 <i class="fas fa-arrow-right"></i>
                             </button>
                             <div class="form-trust-footer">
-                                <i class="fas fa-lock"></i> 100% Confidential • Direct Technical Assessment
+                                <i class="fas fa-lock"></i> Direct Technical Assessment • <a href="/privacy-policy" style="color: var(--gold-accent); text-decoration: none;">Privacy Policy</a>
                             </div>
                         </form>
                     
@@ -461,14 +455,14 @@
             <div class="dt-container">
                 <div class="responsive-grid-2">
                     <div class="human-content">
-                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Reliable Clean Solar Power for Lonavala's Luxury Retreats</h2>
+                        <h2 style="font-size: 32px; margin-bottom: 18px; color: var(--gold-accent);">Reliable Solar &amp; Hybrid Backup for Lonavala Retreats</h2>
                         
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 18px;">
-                            <strong>Lonavala and Khandala</strong> are renowned as Maharashtra's most coveted weekend destinations, boasting luxury vacation bungalows, private second homes, and boutique hospitality resorts across <strong>Tungarli, Ryewood Park, Valvan, INS Shivaji Road, Bushy Dam belt, and Tiger Point</strong>. However, hill station living comes with severe electrical challenges: long rural feeder lines frequently trip during summer peak demand and torrential monsoon storms, plunging properties into darkness for hours or days.
+                            <strong>Lonavala and Khandala</strong> villas, holiday bungalows, and resorts across <strong>Tungarli, Ryewood Park, Valvan, INS Shivaji Road, Bushy Dam belt, and Tiger Point</strong> face frequent feeder trips during summer peaks and monsoon storms.
                         </p>
 
                         <p style="font-size: 16.5px; line-height: 1.8; margin-bottom: 20px;">
-                            Running diesel generators (DG sets) in the tranquil Sahyadri hills is noisy, smelly, environmentally damaging, and shockingly expensive—averaging <strong>₹28 to ₹35 per unit</strong> in diesel and maintenance costs. <strong>E Green Solution</strong> engineers custom hybrid rooftop solar power plants with smart <strong>Lithium Iron Phosphate (LiFePO4) battery storage</strong>, giving villa owners silent, automated 24/7 power independence while cutting monthly MSEDCL bills by up to 90%.
+                            <strong>E Green Solution</strong> designs hybrid rooftop solar systems pairing solar arrays with <strong>Lithium Iron Phosphate (LiFePO4) battery backup</strong>, reducing noisy diesel generator runtime and cutting grid dependency. Learn more in our <a href="/blog/does-solar-work-during-power-cut-pune" style="color: var(--gold-accent); font-weight: 600;">hybrid vs. on-grid power-cut guide</a>.
                         </p>
 
                         <!-- Primary Feature Image with Exact Dimensions -->
@@ -568,54 +562,54 @@
 
                         <!-- Anti-Cannibalization Anchor Callout -->
                         <div class="dealership-callout">
-                            <h3 data-original-heading="4">Looking for Central Equipment Procurement or Dealership Rates?</h3>
+                            <h3 data-original-heading="4">Related Pune &amp; Hybrid Solar Engineering Guides</h3>
                             <p>
-                                If you are a developer, architect, or hospitality contractor looking for central solar procurement in Maharashtra, visit our 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel dealers in Pune</a> page. To inspect our completed residential, resort, and commercial portfolio, explore our full 
-                                <a href="/" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a> showcase.
+                                Explore our main <a href="/solar-panel-pune" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">solar panel installations in Pune</a> guide, compare <a href="/residential-solar" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">residential solar packages</a>, or read why <a href="/blog/does-solar-work-during-power-cut-pune" style="font-weight: 600; color: var(--gold-accent); text-decoration: none;">hybrid solar with battery backup matters during power cuts</a>.
                             </p>
                         </div>
 
                         <!-- Frequently Asked Questions -->
                         <h2 style="font-size: 28px; margin: 40px 0 18px; color: var(--gold-accent);">Frequently Asked Questions: Lonavala Solar</h2>
                         
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Why are hybrid solar battery systems essential for Lonavala villas and resorts?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Lonavala and Khandala frequently experience prolonged power cuts, especially during severe monsoon downpours and peak weekend tourist demand. Hybrid solar systems combine on-grid net metering with high-cycle Lithium Iron Phosphate (LiFePO4) battery storage, providing seamless instantaneous backup for ACs, refrigeration, Wi-Fi, and lights, while eliminating smelly, noisy diesel generators that cost ₹28-₹35/unit to run.</p>
+                        <div class="dt-faq-list">
+                            <div class="dt-faq-item active">
+                                <button type="button" class="dt-faq-btn" aria-expanded="true">
+                                    <span>Why are hybrid solar battery systems useful for Lonavala villas and resorts?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Lonavala properties frequently face feeder trips during monsoons and peak holiday load. Hybrid solar with LiFePO4 battery storage powers essential loads automatically during grid outages and cuts noisy diesel generator runtime.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>How do your solar structures withstand Lonavala's extreme monsoons and high winds?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Lonavala receives over 3,500mm of annual rainfall and mountain gale winds exceeding 140 km/h. We construct heavy-gauge structural framing using hot-dip galvanized steel with a minimum 80-micron zinc coating, stainless steel SS316 fasteners to prevent rust, and industrial chemical anchor bolts bonded deep into RCC roof slabs.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>How do your solar structures withstand Lonavala's monsoons and high winds?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">We build structural framing with hot-dip galvanized steel, corrosion-resistant SS316 hardware, and chemical-anchored foundation plates suited for heavy Sahyadri rainfall and hill wind gusts.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Can second-home owners monitor their Lonavala solar plant remotely from Mumbai or Pune?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Yes! Every plant we commission in Lonavala includes built-in Wi-Fi and 4G cellular data loggers. Homeowners can track real-time power generation, battery state-of-charge, grid health, and rupee savings live on their smartphones from Mumbai, Pune, or anywhere in the world.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Can second-home owners monitor their Lonavala solar plant remotely from Mumbai or Pune?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Yes. Compatible hybrid and string inverters include Wi-Fi or 4G telemetry monitoring so you can check solar generation, battery state of charge, and load status remotely via mobile app.</p>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="dt-faq-item active" style="margin-bottom: 14px; background: var(--bg-surface); border: 1px solid var(--border-muted); border-radius: var(--radius-card); padding: 22px;">
-                            <button type="button" class="faq-question">
-                                <span>Does MSEDCL net metering work for hybrid solar plants in Lonavala?</span>
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <div class="faq-answer">
-                                <p>Yes! We deploy certified hybrid smart inverters with anti-islanding protection approved by MSEDCL. During normal hours, solar charges your batteries and exports surplus energy to the MSEDCL grid for credit. During grid failures, the system automatically isolates from the grid and powers your villa continuously.</p>
+                            <div class="dt-faq-item">
+                                <button type="button" class="dt-faq-btn" aria-expanded="false">
+                                    <span>Does MSEDCL net metering work for hybrid solar plants in Lonavala?</span>
+                                    <span class="dt-faq-icon" aria-hidden="true">+</span>
+                                </button>
+                                <div class="dt-faq-content">
+                                    <p style="margin: 0; color: var(--text-secondary); line-height: 1.75;">Yes. MNRE/BIS-compliant hybrid inverters with anti-islanding protection can export surplus power under MSEDCL net metering while automatically isolating during outages to keep your backup circuits live.</p>
+                                </div>
                             </div>
                         </div>
 
@@ -625,7 +619,7 @@
                     <div class="sticky-desktop">
                         <div>
                             <h3 style="margin-bottom: 8px; font-size: 22px;">Book Lonavala Roof Survey</h3>
-                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Our licensed hill-station solar engineers inspect your villa roof structure within 24-48 hours.</p>
+                            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">Request an on-site villa roof and hybrid backup load evaluation by appointment.</p>
                             <form id="area-form" action="https://formsubmit.co/egreensolution1@gmail.com" method="POST" style="display: grid; gap: 16px;">
                                 <input type="hidden" name="_subject" value="New Service Area Lead - Lonavala Villa">
                                 <input type="hidden" name="_template" value="table">
@@ -638,9 +632,9 @@
                             </form>
                         </div>
 
-                        <div style="margin-top: 25px; background: #e8f5e9; padding: 22px; border-radius: 18px; border: 1px solid #c8e6c9;">
-                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-leaf"></i> 100% Silent Green Energy</h4>
-                            <p style="font-size: 13px; line-height: 1.6; color: var(--gold-accent); margin: 0;">Eliminate diesel generator smoke, noise, and expensive fuel refills. Enjoy clean, uninterrupted 24/7 power independence in the hills.</p>
+                        <div style="margin-top: 25px; background: var(--bg-surface); padding: 22px; border-radius: 18px; border: 1px solid var(--border-gold);">
+                            <h4 style="color: var(--gold-accent); margin-bottom: 8px; font-size: 16px;"><i class="fas fa-leaf"></i> Hybrid &amp; Quiet Power Backup</h4>
+                            <p style="font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin: 0;">Reduce diesel generator noise and fuel refills with hybrid solar and LiFePO4 battery systems sized for Lonavala villas and resorts.</p>
                         </div>
 
                         <div>
