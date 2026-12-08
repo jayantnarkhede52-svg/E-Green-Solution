@@ -192,7 +192,7 @@ section:not([class*="dt-"]) {
   padding: 12px 14px !important;
   border: 1px solid var(--border-emp, rgba(241, 243, 245, 0.22)) !important;
   border-radius: 8px !important;
-  background: var(--bg-input, #12151c) !important;
+  background-color: var(--bg-input, #12151c) !important;
   color: var(--text-primary, #f1f3f5) !important;
   font: inherit !important;
   font-size: 15px !important;
@@ -200,6 +200,27 @@ section:not([class*="dt-"]) {
   box-shadow: none;
   outline: none;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.ui-form-enhanced select {
+  display: inline-block !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  height: var(--layout-control-height) !important;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%23a6b0be' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 12px 12px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.ui-form-enhanced select::picker-icon,
+select::picker-icon {
+  display: none !important;
 }
 
 .ui-form-enhanced textarea,
