@@ -38,6 +38,26 @@
       "source": "/areas/:slug+",
       "destination": "/areas",
       "permanent": true
+    },
+    {
+      "source": "/server.js",
+      "destination": "/404",
+      "permanent": false
+    },
+    {
+      "source": "/lib/:path*",
+      "destination": "/404",
+      "permanent": false
+    },
+    {
+      "source": "/package.json",
+      "destination": "/404",
+      "permanent": false
+    },
+    {
+      "source": "/package-lock.json",
+      "destination": "/404",
+      "permanent": false
     }
   ],
   "headers": [
@@ -68,7 +88,25 @@
       ]
     },
     {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/solar-hero",
       "headers": [
         {
           "key": "X-Robots-Tag",

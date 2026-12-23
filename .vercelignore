@@ -1,0 +1,15 @@
+# Exclude backups, internal audits, scratch files, and dev tooling from Vercel deployments
+*.zip
+*.md
+*.csv
+*.py
+Building_web_project*.mp4
+E_Green_Solution_Live_SEO_Audit_Report.pdf
+e_green_solution_seo_audit_*.pdf
+E_Green_Solution_SEO_Reaudit_*.pdf
+beyondseo-report/
+scratch/
+scripts/
+.git/
+.vite/
+.dist/
