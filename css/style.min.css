@@ -52,8 +52,8 @@ section {
     padding: var(--section-pad) 0;
 }
 
-/* === NAVIGATION === */
-nav {
+/* === NAVIGATION (legacy light-theme bar only; never target .dt-nav-links) === */
+nav:not(.dt-nav-links) {
     position: fixed;
     top: 0;
     left: 0;
@@ -63,8 +63,8 @@ nav {
     transition: all 0.4s ease;
 }
 
-nav.scrolled,
-body:not(.home) nav {
+nav:not(.dt-nav-links).scrolled,
+body:not(.home) nav:not(.dt-nav-links) {
     background: rgba(255, 255, 255, 0.98) !important;
     backdrop-filter: blur(12px);
     padding: 14px 0;
@@ -856,7 +856,7 @@ section .hero-tagline {
     z-index: 999999 !important;
 }
 
-.fab {
+.fab-container .fab {
     width: 66px !important;
     height: 66px !important;
     border-radius: 50% !important;
@@ -870,23 +870,23 @@ section .hero-tagline {
     transition: 0.35s !important;
 }
 
-.fab:hover {
+.fab-container .fab:hover {
     transform: scale(1.12) rotate(6deg) !important;
 }
 
-.fab.whatsapp {
+.fab-container .fab.whatsapp {
     background: #25d366 !important;
 }
 
-.fab.call {
+.fab-container .fab.call {
     background: var(--primary) !important;
 }
 
-.fab.chat {
+.fab-container .fab.chat {
     background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%) !important;
 }
 
-.fab:focus {
+.fab-container .fab:focus {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
@@ -1768,7 +1768,7 @@ body:not(.home) nav .hamburger span {
         right: 8px !important;
         gap: 8px !important;
     }
-    .fab {
+    .fab-container .fab {
         width: 42px !important;
         height: 42px !important;
         font-size: 18px !important;
@@ -1990,7 +1990,7 @@ body:not(.home) nav .hamburger span {
         font-size: 26px !important;
     }
 
-    .fab {
+    .fab-container .fab {
         width: 52px !important;
         height: 52px !important;
         font-size: 22px !important;
