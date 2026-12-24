@@ -267,11 +267,14 @@ async function requestHandler(req, res) {
 
             const result = await db.collection('leads').insertOne(leadDoc);
 
-            // Forward asynchronously to FormSubmit (egreensolution1@gmail.com)
-            forwardToFormSubmit(leadDoc).then(res => {
-                if (res.error) console.log('FormSubmit forward note:', res.error);
-                else console.log('FormSubmit forwarded, status:', res.status);
-            }).catch(() => {});
+            // Await FormSubmit forwarding so Vercel serverless does not freeze before sending the email
+            try {
+                const fsRes = await forwardToFormSubmit(leadDoc);
+                if (fsRes.error) console.log('FormSubmit forward note:', fsRes.error);
+                else console.log('FormSubmit forwarded, status:', fsRes.status);
+            } catch (fsErr) {
+                console.log('FormSubmit forward error:', fsErr.message);
+            }
 
             res.writeHead(201, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({
